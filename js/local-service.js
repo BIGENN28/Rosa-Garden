@@ -138,9 +138,9 @@ export const DEFAULT_SETTINGS = {
   heroTagline: 'Where Nature Meets Coffee',
   heroSub: 'Experience the beauty of nature in every cup.',
   address: 'Jl. Raya Kampus Unud, Jimbaran, Kec. Kuta Sel., Kabupaten Badung, Bali',
-  whatsapp: '6281234567890',
-  instagram: 'rosagarden.bali',
-  hours: 'Open daily, 08:00 AM – 10:00 PM WITA',
+  whatsapp: '6287729084594',
+  instagram: 'rosagardencorner',
+  hours: 'Open daily, 09:00 AM – 11:00 PM WITA',
   aboutText: 'Rosa Garden is a tropical garden coffee shop located on Jalan Kampus Udayana, Jimbaran. We blend a modern interior with lush greenery to create a shady, calm, and cozy space where you can linger comfortably.\n\nBorn from a desire to build a relaxing spot near campus, Rosa Garden has become a favorite place for students to study, remote workers to focus, and friends to gather.',
   heroVideo: '',
   heroPoster: 'assets/images/rosa-gallery1.jpg',
@@ -148,7 +148,7 @@ export const DEFAULT_SETTINGS = {
 };
 
 function ensureSeed() {
-  if (!localStorage.getItem(DB_PREFIX + 'seeded_v5')) {
+  if (!localStorage.getItem(DB_PREFIX + 'seeded_v6')) {
     localStorage.setItem(DB_PREFIX + 'categories', JSON.stringify(SEED_CATEGORIES));
     localStorage.setItem(DB_PREFIX + 'products', JSON.stringify(SEED_PRODUCTS));
     localStorage.setItem(DB_PREFIX + 'gallery', JSON.stringify(SEED_GALLERY));
@@ -156,7 +156,7 @@ function ensureSeed() {
       localStorage.setItem(DB_PREFIX + 'orders', JSON.stringify([]));
     }
     localStorage.setItem(DB_PREFIX + 'settings', JSON.stringify(DEFAULT_SETTINGS));
-    localStorage.setItem(DB_PREFIX + 'seeded_v5', '1');
+    localStorage.setItem(DB_PREFIX + 'seeded_v6', '1');
   }
 }
 ensureSeed();
