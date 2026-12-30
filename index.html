@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosa Garden Coffee Shop | Jimbaran, Bali</title>
+<meta name="description" content="Rosa Garden, a tropical garden coffee shop on Jalan Kampus Udayana, Jimbaran, Bali.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/images/a_clean_graphic_logo_on_a_transparent_background.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/images/a_clean_graphic_logo_on_a_transparent_background.png" alt="Rosa Garden" class="loader__logo"><span class="loader__mark"></span>
+  <span class="loader__bar"></span>
+</div>
+
+<header class="nav" id="nav">
+  <a href="index.html" class="nav__brand">
+    <img src="assets/images/a_clean_graphic_logo_on_a_transparent_background.png" alt="Rosa Garden Logo" class="nav__logo">
+  </a>
+  <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span>
+  </button>
+  <nav class="nav__links" id="navLinks" aria-label="Main navigation">
+    <a href="index.html" class="is-active">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="menu.html">Menu</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="cart.html" class="nav__cart" aria-label="Cart">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+      <span>Cart</span>
+      <b class="nav__count" data-cart-count>0</b>
+    </a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/images/rosa-gallery1.jpg">
+      <source src="assets/videos/bg_video.MOV" type="video/mp4">
+      <source src="assets/videos/bg_video.MOV" type="video/quicktime">
+      Your browser does not support video playback.
+    </video>
+    <div class="hero__overlay"></div>
+
+    <div class="hero__content">
+      <h1 class="hero__title" id="heroTitle" aria-label="Rosa Garden"></h1>
+      <p class="hero__tagline" id="heroTagline">Where Nature Meets Coffee</p>
+      <p class="hero__sub" id="heroSub">Experience the beauty of nature in every cup.</p>
+      <div class="hero__actions">
+        <a href="menu.html" class="btn btn--light">Explore Our Menu</a>
+        <a href="menu.html#order" class="btn btn--ghost">Order Now</a>
+      </div>
+    </div>
+
+    <a href="index.html#about" class="hero__scroll" aria-label="Scroll down"><span></span></a>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="wrap about__grid">
+      <div class="about__photo"><img id="aboutImg" src="assets/images/rosa-gallery1.jpg" alt="Suasana Rosa Garden Coffee Shop" loading="lazy"></div>
+      <div class="about__text">
+        <h2>Coffee brewed among the greens</h2>
+        <div id="aboutParas"><p>Rosa Garden is a tropical garden coffee shop located on Jalan Kampus Udayana, Jimbaran. We blend a modern interior with lush greenery to create a shady, calm, and cozy space where you can linger comfortably.</p>
+        <p>Born from a desire to build a relaxing spot near campus, Rosa Garden has become a favorite place for students to study, remote workers to focus, and friends to gather.</p></div>
+        <ul class="about__list">
+          <li>Lush atmosphere with a garden and outdoor seating area</li>
+          <li>Ideal for working, studying, and gathering</li>
+          <li>Coffee, non-coffee drinks, hearty meals, and snacks</li>
+          <li>Dine-in or takeaway</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gallery" id="gallery">
+    <div class="wrap">
+      <h2>Gallery</h2>
+      <div class="gallery__grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap contact__grid">
+      <div class="contact__info">
+        <h2>Visit Us</h2>
+        <p class="contact__name">Rosa Garden Coffee Shop</p>
+        <dl>
+          <div><dt>Address</dt><dd id="cAddress">Jalan Kampus Udayana, Jimbaran, Bali</dd></div>
+          <div id="rowWa" hidden><dt>WhatsApp</dt><dd><a id="cWa" href="#">-</a></dd></div>
+          <div id="rowIg" hidden><dt>Instagram</dt><dd><a id="cIg" href="#" target="_blank" rel="noopener">-</a></dd></div>
+          <div id="rowHours" hidden><dt>Opening Hours</dt><dd id="cHours"></dd></div>
+        </dl>
+        <a class="btn btn--light" id="dirBtn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/MtSevP2jXMqXnzHN9">Get Directions</a>
+      </div>
+      <div class="contact__map">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3943.005851105181!2d115.17565367511752!3d-8.785518389780336!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd24500659e8da3%3A0x87d0811ef3d1ad03!2sRosa%20Garden%20Corner!5e0!3m2!1sid!2sid!4v1796810806594!5m2!1sid!2sid" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer"><p>© <span id="year"></span> Rosa Garden Coffee Shop. Jimbaran, Bali.</p></footer>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lightbox__close" aria-label="Close">×</button>
+  <figure><img alt=""><figcaption></figcaption></figure>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

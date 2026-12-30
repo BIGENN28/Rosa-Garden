@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Login Admin | Rosa Garden</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/images/a_clean_graphic_logo_on_a_transparent_background.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+<main class="login">
+  <form class="login__card" id="loginForm" novalidate>
+    <img src="../assets/images/a_clean_graphic_logo_on_a_transparent_background.png" alt="Rosa Garden" style="height:44px;width:auto;object-fit:contain;margin-bottom:4px"><h1>Admin Rosa Garden</h1>
+    <p class="sub">Masuk untuk mengelola menu, pesanan, dan konten website.<br><small style="color:#566055">Default lokal: <b>admin@rosagarden.com</b> / <b>admin123</b></small></p>
+    <label>Email<input name="email" type="email" autocomplete="username" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+    <p class="login__error" id="loginError" role="alert" hidden></p>
+    <button type="submit">Masuk</button>
+    <a class="login__back" href="../index.html">Kembali ke website</a>
+  </form>
+</main>
+<script type="module" src="../js/admin/auth.js"></script>
+</body>
+</html>

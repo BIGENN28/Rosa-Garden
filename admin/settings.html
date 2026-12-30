@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pengaturan Website | Admin Rosa Garden</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/images/a_clean_graphic_logo_on_a_transparent_background.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="adm">
+<div class="admin">
+<aside class="side" id="side"></aside>
+<main class="admin__main">
+<h1 class="admin__title">Pengaturan Website</h1>
+<section class="sec" id="sec-content">
+<div class="panel"><h2>Konten website</h2>
+<form class="dlg__in" id="fContent" style="padding:0;max-height:none" novalidate>
+<label class="f">Judul homepage<input type="text" name="heroTitle" maxlength="40"></label>
+<label class="f">Tagline homepage<input type="text" name="heroTagline" maxlength="80"></label>
+<label class="f">Deskripsi homepage<input type="text" name="heroSub" maxlength="140"></label>
+<label class="f">Profil coffee shop (halaman About)<textarea name="aboutText" rows="5" maxlength="1200"></textarea></label>
+<label class="f">Video background homepage<input type="file" name="heroVideo" accept="video/mp4,video/webm"><small id="vInfo">MP4 atau WebM, maksimal 50 MB.</small></label>
+<label class="f">Foto cadangan video (poster)<input type="file" name="heroPoster" accept="image/*"><small id="pInfo">Maksimal 5 MB.</small></label>
+<label class="f">Foto About<input type="file" name="aboutImage" accept="image/*"><small id="aInfo">Maksimal 5 MB.</small></label>
+<div class="dlg__act"><button class="a-btn">Simpan konten</button></div>
+</form></div></section>
+<section class="sec" id="sec-settings" hidden>
+<div class="panel"><h2>Kontak dan jam operasional</h2>
+<form class="dlg__in" id="fSettings" style="padding:0;max-height:none" novalidate>
+<label class="f">Alamat<input type="text" name="address" maxlength="160"></label>
+<label class="f">Nomor WhatsApp<input type="tel" name="whatsapp" placeholder="08123456789" maxlength="20"></label>
+<label class="f">Instagram (tanpa @)<input type="text" name="instagram" maxlength="40"></label>
+<label class="f">Jam operasional<input type="text" name="hours" maxlength="100"></label>
+<div class="dlg__act"><button class="a-btn">Simpan pengaturan</button></div>
+</form></div></section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="../js/admin/settings.js"></script>
+</body>
+</html>

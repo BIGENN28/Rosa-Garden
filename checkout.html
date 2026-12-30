@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Rosa Garden Coffee Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/images/a_clean_graphic_logo_on_a_transparent_background.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cart.css">
+<link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+<header class="nav" id="nav" data-solid>
+  <a href="index.html" class="nav__brand"><img src="assets/images/a_clean_graphic_logo_on_a_transparent_background.png" alt="Logo Rosa Garden" class="nav__logo"><span>Rosa Garden</span></a>
+  <button class="nav__toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  <nav class="nav__links" id="navLinks" aria-label="Navigasi utama">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="menu.html">Menu</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="cart.html" class="nav__cart" aria-label="Keranjang">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+      <span>Cart</span><b class="nav__count" data-cart-count>0</b>
+    </a>
+  </nav>
+</header>
+
+<main class="cart">
+  <div class="wrap">
+    <section id="checkoutView">
+      <h1>Checkout</h1>
+      <div class="cart__layout">
+        <form id="form" class="form" novalidate>
+          <label class="field">Nama pelanggan
+            <input name="name" type="text" autocomplete="name" maxlength="60" required>
+            <small class="err" data-err="name"></small>
+          </label>
+          <label class="field">Nomor WhatsApp
+            <input name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" placeholder="08123456789" maxlength="20" required>
+            <small class="err" data-err="whatsapp"></small>
+          </label>
+          <fieldset class="field">
+            <legend>Jenis pesanan</legend>
+            <div class="seg">
+              <label><input type="radio" name="type" value="dine-in" checked><span>Dine In</span></label>
+              <label><input type="radio" name="type" value="take-away"><span>Take Away</span></label>
+            </div>
+          </fieldset>
+          <label class="field">Catatan tambahan (opsional)
+            <textarea name="note" rows="3" maxlength="300"></textarea>
+          </label>
+          <p class="form__error" id="formError" role="alert" hidden></p>
+          <button class="btn btn--light" id="submit" type="submit">Bayar dengan DOKU</button>
+          <p class="form__hint">Pembayaran online diproses dengan aman melalui <strong>DOKU</strong> (QRIS, Virtual Account, E-Wallet, Kartu Kredit/Debit).</p>
+        </form>
+        <aside class="summary">
+          <h2>Daftar pesanan</h2>
+          <ul class="mini" id="mini"></ul>
+          <div class="summary__row summary__total"><span>Total pembayaran</span><span id="total">Rp0</span></div>
+          <a href="cart.html" class="summary__more">Ubah keranjang</a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="doneView" class="done" hidden>
+      <h1>Pesanan diterima</h1>
+      <p class="done__lead">Nomor order Anda</p>
+      <p class="done__number" id="orderNo"></p>
+      <p class="done__note"><span id="donePayNote">Status pesanan: menunggu konfirmasi pembayaran DOKU.</span></p>
+      <div class="done__box">
+        <ul class="mini" id="doneItems"></ul>
+        <div class="summary__row summary__total"><span>Total pembayaran</span><span id="doneTotal"></span></div>
+        <p class="done__meta" id="doneMeta"></p>
+      </div>
+      <div class="done__actions">
+        <a class="btn btn--light" id="waBtn" target="_blank" rel="noopener" href="#">Hubungi via WhatsApp</a>
+        <a class="btn btn--dark" href="menu.html">Kembali ke Menu</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/checkout.js"></script>
+</body>
+</html>

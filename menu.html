@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu | Rosa Garden Coffee Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/images/a_clean_graphic_logo_on_a_transparent_background.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/menu.css">
+</head>
+<body>
+<header class="nav" id="nav" data-solid>
+  <a href="index.html" class="nav__brand"><img src="assets/images/a_clean_graphic_logo_on_a_transparent_background.png" alt="Logo Rosa Garden" class="nav__logo"><span></span></a>
+  <button class="nav__toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  <nav class="nav__links" id="navLinks" aria-label="Navigasi utama">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="menu.html" class="is-active">Menu</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="cart.html" class="nav__cart" aria-label="Keranjang">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+      <span>Cart</span> <b class="nav__count" data-cart-count>0</b>
+    </a>
+  </nav>
+</header>
+
+<main class="menu" id="order">
+  <div class="wrap">
+    <h1>Menu</h1>
+    <div class="menu__tools">
+      <input type="search" id="search" placeholder="Cari menu" aria-label="Cari menu">
+      <div class="chips" id="chips" role="group" aria-label="Filter kategori"></div>
+    </div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal__close" id="mClose" aria-label="Tutup">×</button>
+    <div class="modal__img" id="mImg"></div>
+    <div class="modal__body">
+      <p class="modal__cat" id="mCat"></p>
+      <h2 id="mTitle"></h2>
+      <p id="mDesc"></p>
+      <p class="modal__price" id="mPrice"></p>
+      <div class="qty"><button id="mMinus" aria-label="Kurangi">−</button><output id="mQty">1</output><button id="mPlus" aria-label="Tambah">+</button></div>
+      <button class="btn btn--light" id="mAdd">Add to Cart</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/menu.js"></script>
+</body>
+</html>

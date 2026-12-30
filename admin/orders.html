@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Manage Orders | Admin Rosa Garden</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/images/a_clean_graphic_logo_on_a_transparent_background.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="adm">
+<div class="admin">
+<aside class="side" id="side"></aside>
+<main class="admin__main">
+<h1 class="admin__title">Manage Orders</h1>
+<div class="chips" id="chips" role="group" aria-label="Filter status"></div>
+<section class="panel"><table class="t"><thead><tr><th>No. Order</th><th>Pelanggan</th><th>Jenis</th><th>Waktu</th><th>Total</th><th>Status</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="empty-row">Memuat...</td></tr></tbody></table></section>
+<dialog class="dlg" id="dlg"><div class="dlg__in" id="detail"></div></dialog>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="../js/admin/orders.js"></script>
+</body>
+</html>

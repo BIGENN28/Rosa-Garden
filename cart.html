@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keranjang | Rosa Garden Coffee Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="assets/images/a_clean_graphic_logo_on_a_transparent_background.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+<header class="nav" id="nav" data-solid>
+  <a href="index.html" class="nav__brand"><img src="assets/images/a_clean_graphic_logo_on_a_transparent_background.png" alt="Logo Rosa Garden" class="nav__logo"><span></span></a>
+  <button class="nav__toggle" id="navToggle" aria-label="Buka menu" aria-expanded="false" aria-controls="navLinks"><span></span><span></span></button>
+  <nav class="nav__links" id="navLinks" aria-label="Navigasi utama">
+    <a href="index.html">Home</a>
+    <a href="index.html#about">About</a>
+    <a href="menu.html">Menu</a>
+    <a href="index.html#gallery">Gallery</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="cart.html" class="nav__cart is-active" aria-label="Keranjang">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/></svg>
+      <span>Cart</span><b class="nav__count" data-cart-count>0</b>
+    </a>
+  </nav>
+</header>
+
+<main class="cart">
+  <div class="wrap">
+    <h1>Keranjang</h1>
+    <div class="cart__layout">
+      <ul class="cart__list" id="list" aria-live="polite"></ul>
+      <aside class="summary" id="summary">
+        <h2>Ringkasan</h2>
+        <div class="summary__row"><span>Jumlah item</span><span id="sItems">0</span></div>
+        <div class="summary__row"><span>Subtotal</span><span id="sSub">Rp0</span></div>
+        <div class="summary__row summary__total"><span>Total</span><span id="sTotal">Rp0</span></div>
+        <a href="checkout.html" class="btn btn--light" id="checkout">Checkout</a>
+        <a href="menu.html" class="summary__more">Tambah menu lain</a>
+        <button class="summary__clear" id="clear">Kosongkan keranjang</button>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="js/main.js"></script>
+<script type="module" src="js/cart.js"></script>
+</body>
+</html>

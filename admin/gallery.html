@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Manage Gallery | Admin Rosa Garden</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/images/a_clean_graphic_logo_on_a_transparent_background.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="adm">
+<div class="admin">
+<aside class="side" id="side"></aside>
+<main class="admin__main">
+<h1 class="admin__title">Manage Gallery</h1>
+<div class="bar"><h2>Foto gallery</h2><label class="a-btn" style="cursor:pointer">Unggah foto<input type="file" id="file" accept="image/*" multiple hidden></label></div>
+<p style="margin-bottom:16px;font-size:.88rem;color:#566055">JPG, PNG, atau WebP, maksimal 5 MB per foto. Ubah keterangan lalu klik di luar kolom untuk menyimpan.</p>
+<div class="gal" id="grid"></div>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="../js/admin/gallery.js"></script>
+</body>
+</html>

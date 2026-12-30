@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Manage Categories | Admin Rosa Garden</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/images/a_clean_graphic_logo_on_a_transparent_background.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="adm">
+<div class="admin">
+<aside class="side" id="side"></aside>
+<main class="admin__main">
+<h1 class="admin__title">Manage Categories</h1>
+<div class="bar"><h2>Kategori</h2><button class="a-btn" id="addBtn">Tambah kategori</button></div>
+<section class="panel"><table class="t"><thead><tr><th>Nama</th><th>Jumlah produk</th><th></th></tr></thead><tbody id="rows"><tr><td colspan="3" class="empty-row">Memuat...</td></tr></tbody></table></section>
+<dialog class="dlg" id="dlg"><form class="dlg__in" id="form" novalidate>
+<h2 id="dTitle">Kategori</h2>
+<label class="f">Nama kategori<input type="text" name="name" maxlength="40" required></label>
+<p class="login__error" id="fErr" role="alert" hidden></p>
+<div class="dlg__act"><button type="button" class="a-btn a-btn--ghost" id="cancel">Batal</button><button class="a-btn">Simpan</button></div>
+</form></dialog>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="../js/admin/categories.js"></script>
+</body>
+</html>

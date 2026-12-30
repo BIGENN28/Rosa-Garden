@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashboard | Admin Rosa Garden</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="../assets/images/a_clean_graphic_logo_on_a_transparent_background.png">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="adm">
+<div class="admin">
+<aside class="side" id="side"></aside>
+<main class="admin__main">
+<h1 class="admin__title">Dashboard</h1>
+<div class="stats">
+<div class="stat"><span>Total pesanan</span><b id="sTotal">-</b></div>
+<div class="stat"><span>Pesanan hari ini</span><b id="sToday">-</b></div>
+<div class="stat"><span>Total produk</span><b id="sProducts">-</b></div>
+<div class="stat"><span>Pendapatan (pesanan selesai)</span><b id="sRevenue">-</b></div>
+</div>
+<section class="panel"><h2>Penjualan 7 hari terakhir (pesanan selesai)</h2><div class="chart" id="chart"></div></section>
+<section class="panel"><h2>Pesanan terbaru</h2>
+<table class="t"><thead><tr><th>No. Order</th><th>Pelanggan</th><th>Waktu</th><th>Total</th><th>Status</th></tr></thead><tbody id="recent"><tr><td colspan="5" class="empty-row">Memuat...</td></tr></tbody></table>
+<p style="margin-top:14px"><a href="orders.html" style="text-decoration:underline">Lihat semua pesanan</a></p></section>
+</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="../js/admin/dashboard.js"></script>
+</body>
+</html>
