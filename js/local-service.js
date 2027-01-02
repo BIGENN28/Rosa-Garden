@@ -1,4 +1,17 @@
-// Layanan penyimpanan lokal (localStorage + IndexedDB untuk file media) tanpa Firebase
+// Layanan penyimpanan Cloud (Firebase Firestore + fallback localStorage untuk sesi admin)
+import {
+  db,
+  doc,
+  getDoc,
+  setDoc
+} from './firebase-config.js';
+import {
+  collection,
+  getDocs,
+  deleteDoc,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
 export const ORDER_STATUSES = ['pending', 'confirmed', 'preparing', 'ready', 'completed', 'cancelled'];
 export const isConfigured = () => true;
 
@@ -147,50 +160,13 @@ export const DEFAULT_SETTINGS = {
   aboutImage: 'assets/images/rosa-gallery1.jpg'
 };
 
-function ensureSeed() {
-  if (!localStorage.getItem(DB_PREFIX + 'seeded_v6')) {
-    localStorage.setItem(DB_PREFIX + 'categories', JSON.stringify(SEED_CATEGORIES));
-    localStorage.setItem(DB_PREFIX + 'products', JSON.stringify(SEED_PRODUCTS));
-    localStorage.setItem(DB_PREFIX + 'gallery', JSON.stringify(SEED_GALLERY));
-    if (!localStorage.getItem(DB_PREFIX + 'orders')) {
-      localStorage.setItem(DB_PREFIX + 'orders', JSON.stringify([]));
-    }
-    localStorage.setItem(DB_PREFIX + 'settings', JSON.stringify(DEFAULT_SETTINGS));
-    localStorage.setItem(DB_PREFIX + 'seeded_v6', '1');
-  }
-}
-ensureSeed();
-
-function readCol(name) {
-  ensureSeed();
-  try {
-    return JSON.parse(localStorage.getItem(DB_PREFIX + name)) || [];
-  } catch (e) {
-    return [];
-  }
+function getSeedForCol(name) {
+  if (name === 'categories') return SEED_CATEGORIES;
+  if (name === 'products') return SEED_PRODUCTS;
+  if (name === 'gallery') return SEED_GALLERY;
+  return [];
 }
 
-const listeners = new Map();
-function notify(name) {
-  const subs = listeners.get(name);
-  if (subs) subs.forEach(fn => fn());
-  window.dispatchEvent(new CustomEvent('rg-data-change', { detail: { name } }));
-}
-
-window.addEventListener('storage', e => {
-  if (e.key && e.key.startsWith(DB_PREFIX)) {
-    const col = e.key.slice(DB_PREFIX.length);
-    const subs = listeners.get(col);
-    if (subs) subs.forEach(fn => fn());
-  }
-});
-
-function writeCol(name, arr) {
-  localStorage.setItem(DB_PREFIX + name, JSON.stringify(arr));
-  notify(name);
-}
-
-/* ---------- Helper Timestamp agar kompatibel dengan fmtDate & dashboard ---------- */
 function wrapTimestamps(item) {
   if (!item || typeof item !== 'object') return item;
   const copy = { ...item };
@@ -251,50 +227,55 @@ export async function isAdminUser(user) {
   return !!(user && user.isAdmin);
 }
 
-/* ---------- Data umum (CRUD lokal) ---------- */
+/* ---------- Data umum (CRUD Firestore) ---------- */
 export async function listCollection(name, orderField, dir = 'asc') {
-  const raw = readCol(name).map(wrapTimestamps);
-  return sortItems(raw, orderField, dir);
+  try {
+    const snap = await getDocs(collection(db, name));
+    if (snap.empty) {
+      const seed = getSeedForCol(name);
+      return sortItems(seed.map(wrapTimestamps), orderField, dir);
+    }
+    const items = snap.docs.map(d => wrapTimestamps({ id: d.id, ...d.data() }));
+    return sortItems(items, orderField, dir);
+  } catch (e) {
+    console.error('Firestore listCollection error:', name, e);
+    return sortItems(getSeedForCol(name).map(wrapTimestamps), orderField, dir);
+  }
 }
 
 export function watchCollection(name, cb, orderField, dir = 'asc', onErr) {
-  const emit = () => {
-    try {
-      const data = sortItems(readCol(name).map(wrapTimestamps), orderField, dir);
-      cb(data);
-    } catch (e) {
-      console.error(name, e);
-      if (onErr) onErr(e);
+  const colRef = collection(db, name);
+  const unsub = onSnapshot(
+    colRef,
+    snap => {
+      if (snap.empty) {
+        const seed = getSeedForCol(name);
+        cb(sortItems(seed.map(wrapTimestamps), orderField, dir));
+        return;
+      }
+      const items = snap.docs.map(d => wrapTimestamps({ id: d.id, ...d.data() }));
+      cb(sortItems(items, orderField, dir));
+    },
+    err => {
+      console.error('Firestore watchCollection error:', name, err);
+      if (onErr) onErr(err);
     }
-  };
-  if (!listeners.has(name)) listeners.set(name, new Set());
-  listeners.get(name).add(emit);
-  setTimeout(emit, 0);
-  return () => listeners.get(name)?.delete(emit);
+  );
+  return unsub;
 }
 
 export async function saveDoc(col, id, data) {
-  const list = readCol(col);
   const clean = { ...data };
   if (clean.createdAt && typeof clean.createdAt === 'object' && '_ms' in clean.createdAt) {
     clean.createdAt = clean.createdAt._ms;
   }
-  if (id) {
-    const idx = list.findIndex(x => x.id === id);
-    if (idx >= 0) list[idx] = { ...list[idx], ...clean };
-    else list.push({ id, ...clean });
-    writeCol(col, list);
-    return id;
-  }
-  const newId = col.slice(0, 3) + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6);
-  list.push({ id: newId, ...clean });
-  writeCol(col, list);
-  return newId;
+  const docId = id || (col.slice(0, 3) + '-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6));
+  await setDoc(doc(db, col, docId), clean, { merge: true });
+  return docId;
 }
 
 export async function deleteDocById(col, id) {
-  const list = readCol(col).filter(x => x.id !== id);
-  writeCol(col, list);
+  await deleteDoc(doc(db, col, id));
 }
 
 export async function updateOrderStatus(id, status) {
@@ -302,7 +283,7 @@ export async function updateOrderStatus(id, status) {
   await saveDoc('orders', id, { status });
 }
 
-/* ---------- Penyimpanan Media Lokal (IndexedDB + DataURL fallback) ---------- */
+/* ---------- Penyimpanan Media (DataURL untuk gambar kecil agar langsung sinkron) ---------- */
 function openMediaDB() {
   return new Promise((resolve, reject) => {
     if (!('indexedDB' in window)) return reject(new Error('No IndexedDB'));
@@ -329,14 +310,15 @@ function fileToDataURL(file) {
 export async function uploadFile(file, folder) {
   const safe = file.name.replace(/[^\w.-]/g, '_');
   const path = folder + '/' + Date.now() + '-' + safe;
-  if (file.type.startsWith('image/') && file.size <= 2 * 1024 * 1024) {
+  // Firestore batas per dokumen ~1MB, jadi simpan gambar kecil sebagai DataURL
+  if (file.type.startsWith('image/') && file.size <= 700 * 1024) {
     const dataUrl = await fileToDataURL(file);
     return { url: dataUrl, path: '' };
   }
   try {
-    const db = await openMediaDB();
+    const dbLocal = await openMediaDB();
     await new Promise((resolve, reject) => {
-      const tx = db.transaction(MEDIA_STORE, 'readwrite');
+      const tx = dbLocal.transaction(MEDIA_STORE, 'readwrite');
       tx.objectStore(MEDIA_STORE).put(file, path);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
@@ -352,9 +334,9 @@ export async function resolveMediaUrl(url) {
   if (!url || !url.startsWith('idb://')) return url;
   const path = url.slice(6);
   try {
-    const db = await openMediaDB();
+    const dbLocal = await openMediaDB();
     const file = await new Promise((resolve, reject) => {
-      const tx = db.transaction(MEDIA_STORE, 'readonly');
+      const tx = dbLocal.transaction(MEDIA_STORE, 'readonly');
       const req = tx.objectStore(MEDIA_STORE).get(path);
       req.onsuccess = () => resolve(req.result);
       req.onerror = () => reject(req.error);
@@ -368,9 +350,9 @@ export async function resolveMediaUrl(url) {
 export async function deleteFile(path) {
   if (!path) return;
   try {
-    const db = await openMediaDB();
+    const dbLocal = await openMediaDB();
     await new Promise((resolve, reject) => {
-      const tx = db.transaction(MEDIA_STORE, 'readwrite');
+      const tx = dbLocal.transaction(MEDIA_STORE, 'readwrite');
       tx.objectStore(MEDIA_STORE).delete(path);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(tx.error);
@@ -380,36 +362,34 @@ export async function deleteFile(path) {
   }
 }
 
-/* ---------- Pengaturan situs ---------- */
+/* ---------- Pengaturan situs (Firestore) ---------- */
 export async function getSettings() {
-  ensureSeed();
   const base = { ...DEFAULT_SETTINGS };
   try {
-    const saved = JSON.parse(localStorage.getItem(DB_PREFIX + 'settings')) || {};
-    Object.entries(saved).forEach(([k, v]) => {
-      if (v !== '' && v != null) base[k] = v;
-    });
+    const snap = await getDoc(doc(db, 'settings', 'site'));
+    if (snap.exists()) {
+      const saved = snap.data() || {};
+      Object.entries(saved).forEach(([k, v]) => {
+        if (v !== '' && v != null) base[k] = v;
+      });
+    }
     base.heroVideo = await resolveMediaUrl(base.heroVideo);
     base.heroPoster = await resolveMediaUrl(base.heroPoster);
     base.aboutImage = await resolveMediaUrl(base.aboutImage);
     return base;
   } catch (e) {
+    console.error('Firestore getSettings error:', e);
     return base;
   }
 }
 
 export async function saveSettings(data) {
-  ensureSeed();
-  let cur = {};
-  try { cur = JSON.parse(localStorage.getItem(DB_PREFIX + 'settings')) || {}; } catch (e) {}
-  const next = { ...cur, ...data };
-  localStorage.setItem(DB_PREFIX + 'settings', JSON.stringify(next));
-  notify('settings');
+  await setDoc(doc(db, 'settings', 'site'), data, { merge: true });
 }
 
 /* ---------- Checkout ---------- */
 export async function validateCartItems(cart) {
-  const products = readCol('products');
+  const products = await listCollection('products');
   const map = new Map(products.map(p => [p.id, p]));
   const checked = [], problems = [];
   cart.forEach(it => {
@@ -436,23 +416,23 @@ function newOrderNumber() {
 }
 
 export async function createOrder(data) {
-  const orders = readCol('orders');
   const orderNumber = newOrderNumber();
-  orders.push({
+  const payload = {
     id: orderNumber,
     ...data,
     orderNumber,
     status: 'pending',
     paymentStatus: 'unpaid',
     createdAt: Date.now()
-  });
-  writeCol('orders', orders);
+  };
+  await setDoc(doc(db, 'orders', orderNumber), payload);
   return orderNumber;
 }
 
 /* ---------- Sinkron keranjang dengan menu terbaru ---------- */
 export async function syncCart(cart) {
-  const map = new Map(readCol('products').map(p => [p.id, p]));
+  const products = await listCollection('products');
+  const map = new Map(products.map(p => [p.id, p]));
   const issues = {};
   const next = cart.map(it => {
     const p = map.get(it.id);
